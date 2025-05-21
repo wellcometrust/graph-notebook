@@ -30,7 +30,7 @@ def get_config_from_dict(data: dict, neptune_hosts: list = NEPTUNE_CONFIG_HOST_I
     proxy_port = int(data['proxy_port']) if 'proxy_port' in data else 8182
 
     if 'neptune_hosts' in data:
-        neptune_hosts.extend(data['neptune_hosts'])
+        neptune_hosts.extend([h for h in data['neptune_hosts'] if h not in neptune_hosts])
 
     is_neptune_host = is_allowed_neptune_host(hostname=data["host"], host_allowlist=neptune_hosts)
 
