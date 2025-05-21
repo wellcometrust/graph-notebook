@@ -195,6 +195,7 @@ class Configuration(object):
         self._proxy_host = proxy_host.strip()
         self.proxy_port = proxy_port
         self.sparql = sparql_section if sparql_section is not None else SparqlSection()
+        self.neptune_hosts = neptune_hosts
 
         is_neptune_host = is_allowed_neptune_host(hostname=self.host, host_allowlist=neptune_hosts) \
             or is_allowed_neptune_host(hostname=self.proxy_host, host_allowlist=neptune_hosts)
@@ -248,6 +249,7 @@ class Configuration(object):
             return {
                 'host': self.host,
                 'neptune_service': self.neptune_service,
+                'neptune_hosts': self.neptune_hosts,
                 'port': self.port,
                 'proxy_host': self.proxy_host,
                 'proxy_port': self.proxy_port,
